@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="GameManager/GameManager.csproj" />
+  <Project Path="Week7/Week7.csproj" />
+</Solution>
