@@ -1,0 +1,13 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <PublishAot>true</PublishAot>
+    <PackAsTool>true</PackAsTool>
+    <UserSecretsId>Lab1_Solution-cc61d2541f35b29cb2677308bbbb94c89d49cb619c2219e0be7a18a74fc5d7e5</UserSecretsId>
+  </PropertyGroup>
+
+</Project>

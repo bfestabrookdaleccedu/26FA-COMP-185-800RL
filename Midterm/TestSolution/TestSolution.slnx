@@ -1,0 +1,20 @@
+<Solution>
+  <Project Path="Challenge1/Challenge1.csproj" />
+  <Project Path="Challenge2/Challenge2.csproj" />
+  <Project Path="Lab10_Solution/Lab10_Solution.csproj" />
+  <Project Path="Lab1_Solution/Lab1_Solution.csproj" />
+  <Project Path="Lab2_Solution/Lab2_Solution.csproj" />
+  <Project Path="Lab3_Solution/Lab3_Solution.csproj" />
+  <Project Path="Lab4_Solution/Lab4_Solution.csproj" />
+  <Project Path="Lab5_Solution/Lab5_Solution.csproj" />
+  <Project Path="Lab7Solution/Lab7Solution.csproj" />
+  <Project Path="Lab7_Solution/Lab7_Solution.csproj" />
+  <Project Path="Lab8_Solution/Lab8_Solution.csproj" />
+  <Project Path="Lab9_Solution/Lab9_Solution.csproj" />
+  <Project Path="TestSolution/TestSolution.csproj" />
+  <Project Path="To-Do List/To-Do List.csproj" />
+  <Project Path="VehicleWorldMAUI/VehicleWorldMAUI.csproj">
+    <Deploy Solution="Debug|*" />
+  </Project>
+  <Project Path="Week5_Solution/Week5_Solution.csproj" />
+</Solution>
