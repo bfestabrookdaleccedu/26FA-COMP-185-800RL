@@ -1,0 +1,6 @@
+<Solution>
+  <Project Path="Garage/Garage.csproj" />
+  <Project Path="GarageTest/GarageTest.csproj" />
+  <Project Path="Week13_UnitTest.Test/Week13_UnitTest.Test.csproj" />
+  <Project Path="Week13_UnitTest/Week13_UnitTest.csproj" />
+</Solution>
