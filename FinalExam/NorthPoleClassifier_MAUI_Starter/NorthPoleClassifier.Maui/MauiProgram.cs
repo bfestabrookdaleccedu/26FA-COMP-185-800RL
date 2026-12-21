@@ -1,4 +1,5 @@
 using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Logging;
 using NorthPoleClassifier.Core.Data;
 using NorthPoleClassifier.Core.Services;
 
@@ -10,6 +11,10 @@ public static class MauiProgram
     {
         var builder = MauiApp.CreateBuilder();
         builder.UseMauiApp<App>();
+
+#if DEBUG
+        builder.Logging.AddDebug();
+#endif
 
         // TODO: Register ClassificationService (e.g., builder.Services.AddSingleton<ClassificationService>();)
 

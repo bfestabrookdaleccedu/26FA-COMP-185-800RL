@@ -1,0 +1,1 @@
+﻿Any raw assets placed in this directory will be copied into the app package.
