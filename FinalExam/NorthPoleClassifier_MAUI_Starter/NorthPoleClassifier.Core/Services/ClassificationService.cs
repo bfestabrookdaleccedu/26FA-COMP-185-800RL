@@ -1,4 +1,5 @@
 using NorthPoleClassifier.Core.Models;
+using NorthPoleClassifier.Core.Data;
 
 namespace NorthPoleClassifier.Core.Services;
 
