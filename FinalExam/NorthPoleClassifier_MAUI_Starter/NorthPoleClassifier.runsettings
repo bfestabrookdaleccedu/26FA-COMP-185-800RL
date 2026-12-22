@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RunSettings>
+  <DataCollectionRunSettings>
+	<DataCollectors>
+	  <DataCollector friendlyName="Code Coverage" uri="datacollector://Microsoft/CodeCoverage/2.0">
+		<Configuration>
+		  <CodeCoverage>
+			<ModulePaths>
+			  <Include>
+				<ModulePath>.*NorthPoleClassifier\.(Core|Maui)\.dll$</ModulePath>
+			  </Include>
+			  <Exclude>
+				<ModulePath>.*NorthPoleClassifier\.Tests\.dll$</ModulePath>
+			  </Exclude>
+			</ModulePaths>
+		  </CodeCoverage>
+		</Configuration>
+	  </DataCollector>
+	</DataCollectors>
+  </DataCollectionRunSettings>
+</RunSettings>

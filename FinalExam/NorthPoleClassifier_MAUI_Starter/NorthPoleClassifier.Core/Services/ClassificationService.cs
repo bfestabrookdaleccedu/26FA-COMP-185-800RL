@@ -12,47 +12,33 @@ public class ClassificationService
 
     public static void CheckListTwice()
     {
-        
         using var npContext = new NorthPoleDbContext();
-        
-        try {
 
-            if (npContext == null) { return; }
-
+        try
+        {
             Random random = new Random();
 
-            // Stage 1 (50/50 random Naughty/Nice)
-            foreach(var c in npContext.Children) // check children list from db
+            foreach (var child in npContext.Children)
             {
-                // if child is null return
-                if (c == null) { return; }
-
-                if (c.Status == null)
-                // start all children nice
-                    c.Status = true;
-                if (random.NextDouble() <= 0.5)
-                // make some naughty
-                    c.Status = false;
+                child.Status = random.NextDouble() <= 0.5 ? false : true;
+                child.WasReclassified = false;
             }
 
-            // checking it twice Stage 2 (strict second-chance check for Naughty children)
-            foreach (var c in npContext.Children)
-            // check children list from db
+            foreach (var child in npContext.Children)
             {
-                // if child is null return
-                if (c == null)
-                    return;
-
-                if (c.Status == false)
+                if (child.Status == false && random.NextDouble() >= 0.75)
                 {
-                    // flip some
-                    if (random.NextDouble() >= 0.75)
-                        c.Status = true;
+                    child.Status = true;
+                    child.WasReclassified = true;
                 }
             }
+
+            npContext.SaveChanges();
         }
-        catch (Exception e) { Console.WriteLine($"Unexpected error: {e.Message}"); }
-    
+        catch (Exception exception)
+        {
+            Console.WriteLine($"Unexpected error: {exception.Message}");
+        }
     }
 
 }

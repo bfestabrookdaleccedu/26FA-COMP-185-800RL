@@ -21,25 +21,7 @@ public class NorthPoleDbContext : DbContext
 
     public static string GetDatabasePath()
     {
-        /*string basePath = ""; //Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments);
-        string folderPath = Path.Join(basePath, "COMP-185-800RL Final");
-        Directory.CreateDirectory(folderPath);
-        DbPath = Path.Join(folderPath, "SantaList.db");
-
-        /*
-        var folder = Environment.SpecialFolder.ApplicationData;
-        var path = Environment.GetFolderPath(folder);
-        DbPath = System.IO.Path.Join(path, "NorthPoleDbContext.db");
-        */
-
-        //Database.Migrate(); // Check for Database file on current PC, create if it doesn't exist
-
-        string basePath = Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments);
-        string folderPath = Path.Join(basePath, "COMP-185-800RL Final");
-        Directory.CreateDirectory(folderPath);
-        //DbPath = Path.Join(folderPath, "SantaList.db");
-
-        return System.IO.Path.Join(folderPath, "SantaList.db");
+        return Path.Combine(AppContext.BaseDirectory, "NorthPole.db");
     }
     
     // TODO (Tier 3 - Data Storage): Add DbSet<Child> and seed at least 10 children in OnModelCreating
@@ -50,16 +32,18 @@ public class NorthPoleDbContext : DbContext
         {
 
             child.HasData(
-                new Child { ChildId = 1, Name = "Maya" },
-                new Child { ChildId = 2, Name = "Tom" },
-                new Child { ChildId = 3, Name = "Ben" },
-                new Child { ChildId = 4, Name = "Mike" },
-                new Child { ChildId = 5, Name = "Jasmine" },
-                new Child { ChildId = 6, Name = "John" },
-                new Child { ChildId = 7, Name = "Matt" },
-                new Child { ChildId = 8, Name = "Messi" },
-                new Child { ChildId = 9, Name = "Rummenigge" },
-                new Child { ChildId = 10, Name = "Tony" });
+                new Child { ChildId = 1, Name = "Thomas Henry" },
+                new Child { ChildId = 2, Name = "Hoang Nhat Phong Le" },
+                new Child { ChildId = 3, Name = "Anthony Jinotti" },
+                new Child { ChildId = 4, Name = "Emerson Gibbs" },
+                new Child { ChildId = 5, Name = "Estephanie Arevalo Avalos" },
+                new Child { ChildId = 6, Name = "Spencer Defazio" },
+                new Child { ChildId = 7, Name = "Brandon Munoz" },
+                new Child { ChildId = 8, Name = "Thiago Pereira" },
+                new Child { ChildId = 9, Name = "Mallory Maher" },
+                new Child { ChildId = 10, Name = "Matt Spielman" },
+                new Child { ChildId = 11, Name = "Jamar Saleem" },
+                new Child { ChildId = 12, Name = "Van Schreck" });
 
         });
 

@@ -1,41 +1,36 @@
+using Microsoft.EntityFrameworkCore;
+using NorthPoleClassifier.Core.Data;
+using NorthPoleClassifier.Core.Models;
+using NorthPoleClassifier.Core.Services;
+
 namespace NorthPoleClassifier.Maui;
 
 public partial class MainPage : ContentPage
 {
-    private NorthPoleDbContext _db; 
-    private List<Child> children = new();
+    private readonly NorthPoleDbContext _db;
 
     public MainPage()
     {
-        
         InitializeComponent();
-        // Connect to SQLite database
         _db = new NorthPoleDbContext();
-        children = _db.Children.ToList();
-        // TODO: Load at least 10 children (static list first, then EF Core + SQLite)
-        List<Child> Children = new List<Child>{
-            new Child() { Name = "Maya" },
-            new Child() { Name = "Tom" },
-            new Child() { Name = "Ben" },
-            new Child() { Name = "Mike" },
-            new Child() { Name = "Jasmine" },
-            new Child() { Name = "John" },
-            new Child() { Name = "Matt" },
-            new Child() { Name = "Messi" },
-            new Child() { Name = "Rummenigge" },
-            new Child() { Name = "Tony" }
-        };
-        _db.Children.AddRange(Children);
-        _db.SaveChanges();
-
-        //refresh list
-        children = _db.Children.ToList();
+        RefreshLists();
     }
 
-    // TODO: Add a button click handler that calls ClassificationService and updates the UI
-    public void ClassificationService_Clicked(object sender, EventArgs e){
-        Message.Show("Merry Christmas!!!!");
+    private void OnCheckListClicked(object sender, EventArgs e)
+    {
         ClassificationService.CheckListTwice();
+        RefreshLists();
     }
-    
+
+    private void RefreshLists()
+    {
+        List<Child> children = _db.Children.AsNoTracking().ToList();
+
+        NaughtyView.ItemsSource = children.Where(child => child.Status == false).ToList();
+        NiceView.ItemsSource = children.Where(child => child.Status == true).ToList();
+
+        NaughtyCountLabel.Text = $"Total Naughty: {children.Count(child => child.Status == false)}";
+        NiceCountLabel.Text = $"Total Nice: {children.Count(child => child.Status == true)}";
+        ReclassifiedCountLabel.Text = $"* Total Reclassified: {children.Count(child => child.WasReclassified)}";
+    }
 }
