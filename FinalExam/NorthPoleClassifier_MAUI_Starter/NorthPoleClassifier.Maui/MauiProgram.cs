@@ -21,12 +21,34 @@ public static class MauiProgram
         // TODO (Tier 3 - Data Storage): Register NorthPoleDbContext with SQLite
         // string dbPath = Path.Combine(FileSystem.AppDataDirectory, "northpole.db");
         // builder.Services.AddDbContext<NorthPoleDbContext>(options => options.UseSqlite($"Data Source={dbPath}"));
+        public class NorthPoleDbContext: DbContext{
+            public DbSet<Child> Children => Set<Child>();
+            public string DbPath{get;}
+            public NorthPoleDbContext(){
+                 var folder = Environment.SpecialFolder.ApplicationData;
+                 var path = Environment.GetFolderPath(folder);
+                 DbPath = System.IO.Path.Join(path, "northpole.db");
+            }
+            protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
+              => optionsBuilder.UseSqlite($"Data Source={DbPath}");
+        }
+        
 
         builder.Services.AddTransient<MainPage>();
+
+        // Adds the DB context
+        builder.Services.AddDbContext<NorthPoleDbContext>(options => options.UseSqlite($"Data Source={Path.Combine(FileSystem.AppDataDirectory, "NorthPole.db")}"));
 
         var app = builder.Build();
 
         // TODO (Tier 3 - Data Storage): Ensure SQLite database is created on startup
+        // Creates a temporary scope and ensures the database exists
+        using (IServiceScope scope = app.Services.CreateScope())
+        {
+            NorthPoleDbContext db = scope.ServiceProvider.GetRequiredService<NorthPoleDbContext>();
+            db.Database.EnsureDeleted();
+            db.Database.EnsureCreated();
+        }
 
         return app;
     }
