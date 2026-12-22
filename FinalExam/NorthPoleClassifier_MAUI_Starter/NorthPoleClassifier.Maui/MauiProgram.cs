@@ -17,7 +17,7 @@ public static class MauiProgram
 #endif
 
         // TODO: Register ClassificationService (e.g., builder.Services.AddSingleton<ClassificationService>();)
-            builder.Services.AddSingleton<ClassificationService>();
+        builder.Services.AddSingleton<ClassificationService>();
         // TODO (Tier 3 - Data Storage): Register NorthPoleDbContext with SQLite
         // string dbPath = Path.Combine(FileSystem.AppDataDirectory, "northpole.db");
         string dbPath = Path.Combine(FileSystem.AppDataDirectory, "northpole.db");
