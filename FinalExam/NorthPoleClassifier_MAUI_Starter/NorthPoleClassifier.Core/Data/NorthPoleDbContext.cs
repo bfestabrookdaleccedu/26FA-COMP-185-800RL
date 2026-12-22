@@ -9,7 +9,7 @@ public class NorthPoleDbContext : DbContext
 
     public string DbPath { get; }
 
-    public NorthPoleDbContext(DbContextOptions<NorthPoleDbContext> options) : base(options)
+    public NorthPoleDbContext()
     {
 
         string basePath = Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments);

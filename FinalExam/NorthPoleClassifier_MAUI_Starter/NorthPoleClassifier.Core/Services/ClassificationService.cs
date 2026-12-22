@@ -19,7 +19,7 @@ public class ClassificationService
 
             if (npContext == null) { return; }
 
-            double random = new Random();
+            Random random = new Random();
 
             // Stage 1 (50/50 random Naughty/Nice)
             foreach(var c in npContext.Children) // check children list from db
@@ -30,7 +30,7 @@ public class ClassificationService
                 if (c.Status == null)
                 // start all children nice
                     c.Status = true;
-                if (random <= 0.5)
+                if (random.NextDouble() <= 0.5)
                 // make some naughty
                     c.Status = false;
             }
@@ -46,12 +46,12 @@ public class ClassificationService
                 if (c.Status == false)
                 {
                     // flip some
-                    if (random.NextDouble >= 0.75)
+                    if (random.NextDouble() >= 0.75)
                         c.Status = true;
                 }
             }
         }
-        catch (Exception e) { Console.WriteLine($"Unexpected error: {e.MessageBox}"); }
+        catch (Exception e) { Console.WriteLine($"Unexpected error: {e.Message}"); }
     
     }
 

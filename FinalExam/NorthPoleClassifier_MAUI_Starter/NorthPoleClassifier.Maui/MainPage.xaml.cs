@@ -25,9 +25,11 @@ public partial class MainPage : ContentPage
             new Child { Name = "Rummenigge" },
             new Child { Name = "Tony" },
         };
-        _db.Children.Add(Child);
+        _db.Children.AddRange(Child);
         _db.SaveChanges();
-        Children.Add(Child);
+
+        //refresh list
+        children = _db.Children.ToList();
     }
 
     // TODO: Add a button click handler that calls ClassificationService and updates the UI
