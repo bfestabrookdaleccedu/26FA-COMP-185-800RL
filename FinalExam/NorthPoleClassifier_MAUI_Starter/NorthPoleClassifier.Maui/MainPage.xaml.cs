@@ -23,9 +23,9 @@ public partial class MainPage : ContentPage
             new Child() { Name = "Matt" },
             new Child() { Name = "Messi" },
             new Child() { Name = "Rummenigge" },
-            new Child() { Name = "Tony" };
+            new Child() { Name = "Tony" }
         };
-        _db.Children.AddRange(Child);
+        _db.Children.AddRange(Children);
         _db.SaveChanges();
 
         //refresh list
