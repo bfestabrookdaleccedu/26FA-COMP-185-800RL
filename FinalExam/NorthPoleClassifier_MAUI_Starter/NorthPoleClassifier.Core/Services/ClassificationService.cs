@@ -8,26 +8,23 @@ public class ClassificationService
     // Stage 2 (strict second-chance check for Naughty children)
 
     // TODO: Add error handling (e.g., null checks or try/catch)
-    using var npContext = new NorthPoleDbContext();
 
-    public static void CheckListTwice(NorthPoleDbContext)
+    public static void CheckListTwice()
     {
-        using var npContext = new NorthPoleDbContext();
-
         
-       try{
-            if (NorthPoleDbContext == null)
-                return;
+        using var npContext = new NorthPoleDbContext();
+        
+        try {
+
+            if (npContext == null) { return; }
 
             double random = new Random();
 
             // Stage 1 (50/50 random Naughty/Nice)
-            foreach(var c in NorthPoleDbContext.Children)
-            // check children list from db
+            foreach(var c in npContext.Children) // check children list from db
             {
                 // if child is null return
-                if (c == null)
-                    return;
+                if (c == null) { return; }
 
                 if (c.Status == null)
                 // start all children nice
@@ -38,7 +35,7 @@ public class ClassificationService
             }
 
             // checking it twice Stage 2 (strict second-chance check for Naughty children)
-            foreach (var c in NorthPoleDbContext.Children)
+            foreach (var c in npContext.Children)
             // check children list from db
             {
                 // if child is null return
@@ -53,9 +50,8 @@ public class ClassificationService
                 }
             }
         }
-        catch{
-            
-        }
+        catch (Exception e) { Console.WriteLine($"Unexpected error: {e.MessageBox}"); }
+    
     }
-}
 
+}

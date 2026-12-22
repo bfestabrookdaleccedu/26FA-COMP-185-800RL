@@ -17,11 +17,11 @@
                    TextColor="#475569" />
 
             <!-- TODO: Add a Button to run the classification -->
-
+            <Button text = "Run classification" Clicked="ClassificationService_Clicked"/>
             <!-- TODO: Display summary counts (Total Nice, Total Naughty, Total Reclassified) -->
-
+            <CollectionView x:"NorthPoleCollectionView" SelectionMode="Single"/>
             <!-- TODO: Display separate Nice and Naughty lists and flag reclassified children -->
-
+        
         </VerticalStackLayout>
     </ScrollView>
 </ContentPage>

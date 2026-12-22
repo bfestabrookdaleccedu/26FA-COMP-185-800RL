@@ -18,5 +18,6 @@ public partial class App : Application
             Width = 960,
             Height = 760
         };
+
     }
 }
