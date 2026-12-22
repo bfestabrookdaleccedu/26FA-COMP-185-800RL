@@ -5,40 +5,54 @@ namespace NorthPoleClassifier.Core.Services;
 
 public class ClassificationService
 {
-    // TODO: Implement Stage 1 (50/50 random Naughty/Nice) and
-    // Stage 2 (strict second-chance check for Naughty children)
-
-    // TODO: Add error handling (e.g., null checks or try/catch)
-
-    public static void CheckListTwice()
+    public static bool TryCheckListTwice(out string? errorMessage)
     {
-        using var npContext = new NorthPoleDbContext();
-
         try
         {
-            Random random = new Random();
+            using var context = new NorthPoleDbContext();
+            return TryCheckListTwice(context, null, null, out errorMessage);
+        }
+        catch (Exception exception)
+        {
+            errorMessage = $"Unable to classify the children: {exception.Message}";
+            return false;
+        }
+    }
 
-            foreach (var child in npContext.Children)
+    public static bool TryCheckListTwice(
+        NorthPoleDbContext context,
+        Func<double>? stageOneRoll,
+        Func<double>? stageTwoRoll,
+        out string? errorMessage)
+    {
+        try
+        {
+            var firstRoll = stageOneRoll ?? new Random().NextDouble;
+            var secondRoll = stageTwoRoll ?? new Random().NextDouble;
+
+            foreach (var child in context.Children.ToList())
             {
-                child.Status = random.NextDouble() <= 0.5 ? false : true;
+                child.Status = firstRoll() <= 0.5 ? false : true;
                 child.WasReclassified = false;
             }
 
-            foreach (var child in npContext.Children)
+            foreach (var child in context.Children.ToList())
             {
-                if (child.Status == false && random.NextDouble() >= 0.75)
+                if (child.Status == false && secondRoll() >= 0.75)
                 {
                     child.Status = true;
                     child.WasReclassified = true;
                 }
             }
 
-            npContext.SaveChanges();
+            context.SaveChanges();
+            errorMessage = null;
+            return true;
         }
         catch (Exception exception)
         {
-            Console.WriteLine($"Unexpected error: {exception.Message}");
+            errorMessage = $"Unable to classify the children: {exception.Message}";
+            return false;
         }
     }
-
 }

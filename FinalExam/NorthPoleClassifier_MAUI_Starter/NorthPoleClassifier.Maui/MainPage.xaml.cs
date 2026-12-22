@@ -16,9 +16,14 @@ public partial class MainPage : ContentPage
         RefreshLists();
     }
 
-    private void OnCheckListClicked(object sender, EventArgs e)
+    private async void OnCheckListClicked(object sender, EventArgs e)
     {
-        ClassificationService.CheckListTwice();
+        if (!ClassificationService.TryCheckListTwice(out string? errorMessage))
+        {
+            await DisplayAlert("Classification Error", errorMessage ?? "The child list could not be classified.", "OK");
+            return;
+        }
+
         RefreshLists();
     }
 
@@ -31,6 +36,6 @@ public partial class MainPage : ContentPage
 
         NaughtyCountLabel.Text = $"Total Naughty: {children.Count(child => child.Status == false)}";
         NiceCountLabel.Text = $"Total Nice: {children.Count(child => child.Status == true)}";
-        ReclassifiedCountLabel.Text = $"* Total Reclassified: {children.Count(child => child.WasReclassified)}";
+        ReclassifiedCountLabel.Text = $"Total Reclassified: {children.Count(child => child.WasReclassified)}";
     }
 }
