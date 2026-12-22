@@ -23,17 +23,7 @@ public static class MauiProgram
         string dbPath = Path.Combine(FileSystem.AppDataDirectory, "northpole.db");
         // builder.Services.AddDbContext<NorthPoleDbContext>(options => options.UseSqlite($"Data Source={dbPath}"));
          builder.Services.AddDbContext<NorthPoleDbContext>(options => options.UseSqlite($"Data Source={dbPath}"));
-        public class NorthPoleDbContext: DbContext{
-            public DbSet<Child> Children => Set<Child>();
-            public string DbPath{get;}
-            public NorthPoleDbContext(){
-                 var folder = Environment.SpecialFolder.ApplicationData;
-                 var path = Environment.GetFolderPath(folder);
-                 DbPath = System.IO.Path.Join(path, "northpole.db");
-            }
-            protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
-              => optionsBuilder.UseSqlite($"Data Source={DbPath}");
-        }
+       
         
 
         builder.Services.AddTransient<MainPage>();

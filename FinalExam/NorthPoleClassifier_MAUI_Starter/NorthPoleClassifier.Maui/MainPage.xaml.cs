@@ -24,7 +24,7 @@ public partial class MainPage : ContentPage
             new Child { Name = "Messi" },
             new Child { Name = "Rummenigge" },
             new Child { Name = "Tony" },
-        }
+        };
         _db.Children.Add(Child);
         _db.SaveChanges();
         Children.Add(Child);
