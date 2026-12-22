@@ -37,8 +37,5 @@ public partial class MainPage : ContentPage
         Message.Show("Merry Christmas!!!!");
         ClassificationService.CheckListTwice();
     }
-    public void UpdateTheUI_Clicked(object sender, EventArgs e){
-        
     
-    }
 }

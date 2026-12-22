@@ -5,20 +5,41 @@ namespace NorthPoleClassifier.Core.Data;
 
 public class NorthPoleDbContext : DbContext
 {
-    public DbSet<Child> Children { get; set; }
+    public DbSet<Child> Children => Set<Child>();
 
     public string DbPath { get; }
 
-    public NorthPoleDbContext()
+    public NorthPoleDbContext(): this(CreateDefaultOptions())
     {
+    }
 
-        string basePath = Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments);
+    public NorthPoleDbContext(DbContextOptions<NorthPoleDbContext> options) : base(options)
+    {
+        DbPath = GetDatabasePath();
+        Database.EnsureCreated();
+    }
+
+    public static string GetDatabasePath()
+    {
+        /*string basePath = ""; //Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments);
         string folderPath = Path.Join(basePath, "COMP-185-800RL Final");
         Directory.CreateDirectory(folderPath);
         DbPath = Path.Join(folderPath, "SantaList.db");
 
-        Database.Migrate(); // Check for Database file on current PC, create if it doesn't exist
+        /*
+        var folder = Environment.SpecialFolder.ApplicationData;
+        var path = Environment.GetFolderPath(folder);
+        DbPath = System.IO.Path.Join(path, "NorthPoleDbContext.db");
+        */
 
+        //Database.Migrate(); // Check for Database file on current PC, create if it doesn't exist
+
+        string basePath = Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments);
+        string folderPath = Path.Join(basePath, "COMP-185-800RL Final");
+        Directory.CreateDirectory(folderPath);
+        //DbPath = Path.Join(folderPath, "SantaList.db");
+
+        return System.IO.Path.Join(folderPath, "SantaList.db");
     }
     
     // TODO (Tier 3 - Data Storage): Add DbSet<Child> and seed at least 10 children in OnModelCreating
@@ -44,6 +65,20 @@ public class NorthPoleDbContext : DbContext
 
     }
 
-    protected override void OnConfiguring(DbContextOptionsBuilder options) => options.UseSqlite($"Data Source={DbPath}");
+    private static DbContextOptions<NorthPoleDbContext> CreateDefaultOptions()
+    {
+        return new DbContextOptionsBuilder<NorthPoleDbContext>()
+        .UseSqlite($"Data Source={GetDatabasePath()}")
+        .Options;
+    }
+
+    protected override void OnConfiguring(DbContextOptionsBuilder options) 
+    //=> options.UseSqlite($"Data Source={DbPath}");
+    {
+        if(!options.IsConfigured)
+        {
+            options.UseSqlite($"Data Source={GetDatabasePath()}");
+        }
+    }
    
 }
