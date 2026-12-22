@@ -24,11 +24,11 @@ public class NorthPoleDbContext : DbContext
                 new Child("Ben"),
                 new Child("Mike" ),
                 new Child("Jasmine"),
-                new Childame = "Becken" },
-                new Child { Name = "Ronaldo" },
-                new Child { Name = "Messi" },
-                new Child { Name = "Rummenigge" },
-                new Child { Name = "Tony" });
+                new Child("Becken"),
+                new Child("Ronaldo"),
+                new Child("Messi"),
+                new Child("Rummenigge"),
+                new Child("Tony"));
 
         });
 

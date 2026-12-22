@@ -18,7 +18,7 @@ public class ClassificationService
 
             if (npContext == null) { return; }
 
-            double random = new Random();
+            float random = new Random();
 
             // Stage 1 (50/50 random Naughty/Nice)
             foreach(var c in npContext.Children) // check children list from db
@@ -29,7 +29,7 @@ public class ClassificationService
                 if (c.Status == null)
                 // start all children nice
                     c.Status = true;
-                if (random.NextDouble() <= 0.5)
+                if (random.NextFloat() <= 0.5)
                 // make some naughty
                     c.Status = false;
             }
@@ -42,10 +42,10 @@ public class ClassificationService
                 if (c == null)
                     return;
 
-                if(c.Status == false)
+                if (c.Status == false)
                 {
                     // flip some
-                    if(random.NextDouble() >= 0.75)
+                    if (random.NextFloat() >= 0.75)
                         c.Status = true;
                 }
             }

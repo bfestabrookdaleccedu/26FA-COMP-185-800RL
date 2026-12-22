@@ -17,10 +17,12 @@ public static class MauiProgram
 #endif
 
         // TODO: Register ClassificationService (e.g., builder.Services.AddSingleton<ClassificationService>();)
-
+            builder.Services.AddSingleton<ClassificationService>();
         // TODO (Tier 3 - Data Storage): Register NorthPoleDbContext with SQLite
         // string dbPath = Path.Combine(FileSystem.AppDataDirectory, "northpole.db");
+        string dbPath = Path.Combine(FileSystem.AppDataDirectory, "northpole.db");
         // builder.Services.AddDbContext<NorthPoleDbContext>(options => options.UseSqlite($"Data Source={dbPath}"));
+         builder.Services.AddDbContext<NorthPoleDbContext>(options => options.UseSqlite($"Data Source={dbPath}"));
         public class NorthPoleDbContext: DbContext{
             public DbSet<Child> Children => Set<Child>();
             public string DbPath{get;}
